@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Простой список задач с сохранением в браузере.">
+  <title>Список задач — План на день</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="План на день — главная"><span class="brand-mark" aria-hidden="true">✓</span> План на день</a>
+      <span class="local-status"><span aria-hidden="true"></span> Сохранение на устройстве</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</p>
+        <h1 id="page-title">Мои задачи</h1>
+        <p class="subtitle">Добавляйте дела, отмечайте выполненное и следите за прогрессом.</p>
+      </div>
+      <div class="date" id="today" aria-label="Сегодняшняя дата"></div>
+    </section>
+
+    <section class="summary" aria-label="Сводка по задачам">
+      <div class="stat"><span>Всего задач</span><strong id="total-count">0</strong></div>
+      <div class="stat active"><span>В работе</span><strong id="active-count">0</strong></div>
+      <div class="stat done"><span>Выполнено</span><strong id="done-count">0</strong></div>
+    </section>
+
+    <section class="panel" aria-labelledby="tasks-title">
+      <div class="panel-heading">
+        <h2 id="tasks-title">Список задач</h2>
+        <span class="progress-label" id="progress-label">0% выполнено</span>
+      </div>
+      <progress id="progress" max="100" value="0" aria-label="Доля выполненных задач"></progress>
+
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Название новой задачи</label>
+        <input id="task-input" type="text" maxlength="160" placeholder="Например, отправить отчёт" autocomplete="off" required>
+        <button type="submit" class="add-button"><span aria-hidden="true">+</span> Добавить</button>
+      </form>
+      <p class="storage-notice" id="storage-notice" hidden role="alert">Не удалось сохранить задачи на устройстве. Проверьте настройки браузера.</p>
+
+      <div class="list-controls">
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button type="button" class="filter selected" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">Активные</button>
+          <button type="button" class="filter" data-filter="completed" aria-pressed="false">Выполненные</button>
+        </div>
+        <button type="button" class="clear-button" id="clear-completed" hidden>Очистить выполненные</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Задачи"></ul>
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">✓</span>
+        <p id="empty-title">Пока нет задач</p>
+        <span id="empty-description">Добавьте первую задачу выше.</span>
+      </div>
+      <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+    </section>
+    <footer>Ваши задачи остаются в этом браузере даже после перезагрузки страницы.</footer>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <label class="task-label">
+        <input type="checkbox" class="task-check">
+        <span class="task-text"></span>
+      </label>
+      <button type="button" class="delete-button" title="Удалить задачу" aria-label="Удалить задачу"><span aria-hidden="true">×</span></button>
+    </li>
+  </template>
+</body>
+</html>
